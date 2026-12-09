@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Newport Jewelers in Newport Beach, CA</title>
+  <meta name="description" content="Contact Newport Jewelers at (949) 781-1979 or Info@newportjewelers.com, or visit 2043 Westcliff Dr Ste 101, Newport Beach, CA 92660, United States." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06070a;
+      --bg-surface: #0c0e14;
+      --bg-card: #11141d;
+      --bg-card-hover: #161a26;
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.48);
+      --text-primary: #f8f6f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #736f68;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-deep: #997a15;
+      --max-w: 1240px;
+      --header-h: 90px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--gold-primary) var(--bg-obsidian); }
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold-light), var(--gold-primary)); border-radius: 6px; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nj-ambient-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(243, 229, 171, 0.05), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(153, 122, 21, 0.08), transparent 45%);
+    }
+    .nj-orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.38; animation: orbFloat 15s ease-in-out infinite alternate; }
+    .nj-orb-1 { width: 380px; height: 380px; background: rgba(212, 175, 55, 0.22); top: 5%; left: -80px; }
+    .nj-orb-2 { width: 420px; height: 420px; background: rgba(180, 140, 40, 0.16); bottom: 8%; right: -100px; animation-delay: -6s; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.1); }
+    }
+
+    /* HEADER */
+    .nj-header {
+      position: fixed; top: 0; left: 0; width: 100%; height: var(--header-h);
+      background: rgba(6, 7, 10, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle); z-index: 1000; transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nj-header.scrolled { background: rgba(6, 7, 10, 0.96); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); }
+    .nj-header-inner {
+      max-width: var(--max-w); width: 100%; height: 100%; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .nj-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-primary); flex-shrink: 0; }
+    .nj-logo-slot {
+      width: 54px; height: 54px; border-radius: 12px; padding: 6px;
+      background: var(--text-primary); border: 1px solid var(--border-gold);
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .nj-brand:hover .nj-logo-slot { transform: scale(1.05); box-shadow: 0 0 22px rgba(212, 175, 55, 0.32); }
+    .nj-logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .nj-brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.02em; color: #ffffff; }
+    .nj-brand-name span { color: var(--gold-primary); }
+
+    .nj-nav { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nj-nav a {
+      position: relative; color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; padding: 6px 0; transition: color 0.25s ease;
+    }
+    .nj-nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold-primary), var(--gold-light)); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nj-nav a:hover, .nj-nav a.active { color: #ffffff; }
+    .nj-nav a:hover::after, .nj-nav a.active::after { width: 100%; }
+
+    .btn-gold {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 26px; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #06070a; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 55%, #b88e1e 100%);
+      border-radius: 10px; text-decoration: none; border: none; cursor: pointer; overflow: hidden;
+      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .btn-gold::before {
+      content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-25deg); transition: left 0.55s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(212, 175, 55, 0.45); }
+    .btn-gold:hover::before { left: 140%; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-primary); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-gold);
+      border-radius: 10px; text-decoration: none; backdrop-filter: blur(8px);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+
+    /* SECTIONS & TYPOGRAPHY */
+    .nj-section { position: relative; z-index: 2; width: 100%; padding: 94px 0; border-bottom: 1px solid var(--border-subtle); }
+    .nj-contact-hero { padding-top: calc(var(--header-h) + 58px); padding-bottom: 94px; }
+    .nj-container { max-width: var(--max-w); width: 100%; margin: 0 auto; padding: 0 28px; }
+
+    .nj-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .nj-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-primary); box-shadow: 0 0 10px var(--gold-primary); }
+
+    .nj-title {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.25rem, 4.1vw, 3.55rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; color: #ffffff; margin-bottom: 18px;
+    }
+    .nj-gold-text {
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-light) 45%, var(--gold-primary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .nj-section-head { max-width: 760px; margin-bottom: 40px; }
+    .nj-section-sub { font-size: 1.01rem; color: var(--text-secondary); line-height: 1.72; }
+
+    .nj-contact-panel {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 36px; box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+    .nj-contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin-bottom: 28px; }
+    .nj-contact-grid li {
+      background: rgba(6, 7, 10, 0.72); border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 22px; transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .nj-contact-grid li:hover { border-color: var(--gold-primary); transform: translateY(-3px); }
+    .nj-contact-grid li strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 8px; }
+    .nj-contact-grid a, .nj-contact-grid span { font-size: 0.98rem; font-weight: 700; color: #ffffff; text-decoration: none; line-height: 1.55; display: block; word-break: break-word; }
+    .nj-contact-grid a:hover { color: var(--gold-light); }
+    .nj-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+    /* FOOTER */
+    .nj-footer { position: relative; z-index: 2; width: 100%; background-color: #040508; padding-top: 74px; }
+    .nj-footer-grid { display: grid; grid-template-columns: 1.15fr 0.8fr 1.05fr 1.15fr; gap: 32px; padding-bottom: 52px; border-bottom: 1px solid var(--border-subtle); align-items: start; }
+    .nj-footer-logo-slot {
+      width: 76px; height: 76px; border-radius: 14px; padding: 8px;
+      background: var(--text-primary); border: 1px solid var(--border-gold);
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 14px;
+    }
+    .nj-footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .nj-footer-about { font-size: 0.91rem; color: var(--text-secondary); line-height: 1.72; }
+    .nj-footer-heading { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #ffffff; margin-bottom: 16px; }
+    .nj-footer-menu { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .nj-footer-menu a { color: var(--text-secondary); text-decoration: none; font-size: 0.93rem; transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
+    .nj-footer-menu a:hover { color: var(--gold-light); transform: translateX(4px); }
+    .nj-footer-contact { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.91rem; color: var(--text-secondary); }
+    .nj-footer-contact strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 2px; }
+    .nj-footer-contact a { color: var(--text-secondary); text-decoration: none; word-break: break-word; }
+    .nj-footer-contact a:hover { color: #ffffff; }
+    .nj-footer-map { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); background: var(--bg-card); }
+    .nj-footer-map iframe { width: 100%; height: 225px; display: block; border: 0; }
+    .nj-footer-bottom { padding: 22px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--text-muted); }
+    .nj-footer-credit a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+    .nj-footer-credit a:hover { text-decoration: underline; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) { .nj-footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) {
+      .nj-header-cta { display: none; }
+      .nj-contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nj-nav { gap: 14px; }
+      .nj-nav a { font-size: 0.74rem; }
+      .nj-contact-hero { padding-top: calc(var(--header-h) + 36px); padding-bottom: 64px; }
+      .nj-section { padding: 64px 0; }
+      .nj-container, .nj-header-inner { padding: 0 16px; }
+      .nj-footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nj-ambient-bg" aria-hidden="true">
+    <div class="nj-orb nj-orb-1"></div>
+    <div class="nj-orb nj-orb-2"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="nj-header" id="siteHeader">
+    <div class="nj-header-inner">
+      <a href="index.html" class="nj-brand">
+        <span class="nj-logo-slot" data-logo-slot>
+          <img
+            src="https://newportjewelers4.wordpress.com/wp-content/uploads/2026/12/new-port-jewelers-logo.webp?allow_lossy=1"
+            alt="Newport Jewelers Logo"
+            class="nj-logo-img"
+            data-nj-logo
+          />
+        </span>
+        <span class="nj-brand-name">Newport <span>Jewelers</span></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nj-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+19497811979" class="btn-gold nj-header-cta">(949) 781-1979</a>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <section class="nj-section nj-contact-hero">
+    <div class="nj-container">
+      <div class="nj-section-head reveal">
+        <span class="nj-eyebrow"><span class="nj-eyebrow-dot"></span> Contact Us &bull; Newport Beach, CA</span>
+        <h1 class="nj-title">Get in Touch with <span class="nj-gold-text">Newport Jewelers</span>.</h1>
+        <p class="nj-section-sub">
+          Call, email, or visit our Newport Beach showroom for Jewelry Repair, Custom Engagement Rings, and timepiece inquiries.
+        </p>
+      </div>
+
+      <div class="nj-contact-panel reveal">
+        <ul class="nj-contact-grid">
+          <li>
+            <strong>Phone</strong>
+            <a href="tel:+19497811979">(949) 781-1979</a>
+          </li>
+          <li>
+            <strong>Email</strong>
+            <a href="mailto:Info@newportjewelers.com">Info@newportjewelers.com</a>
+          </li>
+          <li>
+            <strong>Showroom Address</strong>
+            <span>2043 Westcliff Dr Ste 101, Newport Beach, CA 92660, United States</span>
+          </li>
+        </ul>
+
+        <div class="nj-actions">
+          <a href="tel:+19497811979" class="btn-gold">Call (949) 781-1979</a>
+          <a href="mailto:Info@newportjewelers.com" class="btn-outline">Email Info@newportjewelers.com</a>
+          <a href="https://maps.app.goo.gl/Qm23v9knC8kfW2qr6" target="_blank" rel="noopener noreferrer" class="btn-outline">Google Maps &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="nj-footer">
+    <div class="nj-container">
+      <div class="nj-footer-grid">
+
+        <div>
+          <span class="nj-footer-logo-slot" data-logo-slot>
+            <img
+              src="https://newportjewelers4.wordpress.com/wp-content/uploads/2026/12/new-port-jewelers-logo.webp?allow_lossy=1"
+              alt="Newport Jewelers Logo"
+              class="nj-logo-img"
+              data-nj-logo
+            />
+          </span>
+          <div class="nj-footer-brand">Newport Jewelers</div>
+          <p class="nj-footer-about">
+            Bespoke Custom Engagement Rings, Jewelry Repair, and fine watch care in Newport Beach, California.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="nj-footer-heading">Menu</h3>
+          <ul class="nj-footer-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="nj-footer-heading">Contact Us</h3>
+          <ul class="nj-footer-contact">
+            <li>
+              <strong>Phone</strong>
+              <a href="tel:+19497811979">(949) 781-1979</a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:Info@newportjewelers.com">Info@newportjewelers.com</a>
+            </li>
+            <li>
+              <strong>Address</strong>
+              <span>2043 Westcliff Dr Ste 101, Newport Beach, CA 92660, United States</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="nj-footer-heading">Location Map</h3>
+          <div class="nj-footer-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3322.144998120889!2d-117.9082856!3d33.627482199999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcdff8b48c3505%3A0x1be9834144924c7d!2sNewport%20Jewelers!5e0!3m2!1sen!2s!4v1796768518477!5m2!1sen!2s"
+              width="400"
+              height="300"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Newport Jewelers Location Map"
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nj-footer-bottom">
+        <span>&copy; 2026 Newport Jewelers. All rights reserved.</span>
+        <span class="nj-footer-credit">Powered by <a href="https://therankinggeeks.ai/" target="_blank" rel="noopener noreferrer">The Ranking Geeks</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const fallbackSvg = '<svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5L40 18L24 43L8 18L24 5Z" stroke="#11141d" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 18H40M16 18L24 5L32 18M16 18L24 43L32 18" stroke="#997a15" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+      document.querySelectorAll('[data-nj-logo]').forEach((img) => {
+        img.addEventListener('error', function onError() {
+          if (!this.dataset.triedLocal) {
+            this.dataset.triedLocal = '1';
+            this.src = 'logo.png';
+          } else {
+            const slot = this.closest('[data-logo-slot]');
+            if (slot) slot.innerHTML = fallbackSvg;
+          }
+        });
+      });
+
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 24) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }, { passive: true });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
